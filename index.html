@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10231f">
+  <title>RE:START — Give Things a Second Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#10231f;--green:#b9e4c9;--lime:#d8f36a;--cream:#f5f3eb;--muted:#6c7971;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none} button{font:inherit;cursor:pointer}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:var(--cream)}
+    .logo{font-weight:700;letter-spacing:-1px;font-size:23px}.logo span{color:#6b9a79}
+    .navlinks{display:flex;gap:30px;font-size:13px;color:#4d5b53}.navlinks a:hover{color:#679778}
+    .nav-cta{background:var(--ink);color:white;padding:12px 19px;border-radius:30px;font-size:12px}
+    .hero{margin:0 2%;min-height:620px;border-radius:26px;overflow:hidden;position:relative;color:white;background:linear-gradient(90deg,rgba(9,30,25,.86),rgba(9,30,25,.23)),url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .hero-content{max-width:650px;padding:105px 8% 90px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--lime);font-weight:700}
+    h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600} h1{font-size:clamp(48px,7vw,84px);line-height:1.02;letter-spacing:-2px;margin:22px 0}
+    .hero p{font-size:17px;line-height:1.8;color:#e0e9e2;max-width:500px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .btn{border:0;border-radius:30px;padding:15px 22px;font-weight:700;font-size:13px}.btn-lime{background:var(--lime);color:var(--ink)}.btn-glass{background:rgba(255,255,255,.13);color:white;border:1px solid rgba(255,255,255,.45)}
+    .hero-note{position:absolute;right:5%;bottom:35px;background:rgba(245,243,235,.94);color:var(--ink);padding:17px 20px;border-radius:16px;max-width:210px;font-size:12px;line-height:1.5}
+    .hero-note strong{display:block;font-family:"Playfair Display";font-size:25px}
+    section{padding:100px 8%}.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+    .section-top h2{font-size:clamp(35px,5vw,54px);line-height:1.08;margin:12px 0 0;max-width:600px}.section-top p{max-width:360px;color:var(--muted);line-height:1.7;font-size:14px}
+    .eyebrow-dark{color:#6b9478}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border-radius:20px;overflow:hidden;transition:transform .25s}.card:hover{transform:translateY(-6px)}
+    .card img{width:100%;height:225px;object-fit:cover;display:block}.card-body{padding:23px}.tag{display:inline-block;background:#edf5ee;color:#4e8060;padding:7px 10px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+    .card h3{font-size:25px;margin:15px 0 8px}.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px}.text-link{font-size:12px;font-weight:700;border-bottom:1px solid #9ab8a1;padding-bottom:4px}
+    .feature{background:var(--ink);color:white;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding-top:90px;padding-bottom:90px}
+    .feature h2{font-size:clamp(38px,5vw,58px);line-height:1.08;margin:16px 0}.feature p{color:#c0cec5;line-height:1.8;font-size:14px;max-width:480px}
+    .feature-image{height:470px;border-radius:22px;overflow:hidden;position:relative}.feature-image img{width:100%;height:100%;object-fit:cover}
+    .impact-card{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(245,243,235,.95);color:var(--ink);border-radius:15px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+    .impact-card small{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.impact-card strong{font-family:"Playfair Display";font-size:27px}
+    .mission{background:#e5eddf}.mission-wrap{max-width:850px;margin:auto;text-align:center}.mission h2{font-size:clamp(38px,5vw,58px);margin:15px 0}.mission p{color:#647268;line-height:1.7}
+    .mission-box{background:white;border-radius:22px;padding:34px;margin:32px auto 0;max-width:650px;box-shadow:0 15px 45px rgba(16,35,31,.07)}
+    .mission-label{font-size:10px;letter-spacing:2px;color:#6b9478;font-weight:700}.mission-text{font-family:"Playfair Display";font-size:28px;line-height:1.25;margin:16px 0 24px}
+    .mission-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.btn-dark{background:var(--ink);color:white}.btn-outline{background:white;border:1px solid #d4ddd4;color:var(--ink)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.step-num{font-family:"Playfair Display";font-size:48px;color:#9bbba2}.step h3{font-size:24px;margin:10px 0}.step p{font-size:13px;line-height:1.8;color:var(--muted);max-width:300px}
+    .join{padding:0 2% 2%}.join-inner{background:var(--lime);border-radius:25px;padding:70px 8%;display:flex;justify-content:space-between;align-items:center;gap:30px}.join h2{font-size:clamp(36px,5vw,55px);margin:0;max-width:600px;line-height:1.08}.join p{font-size:13px;max-width:420px;line-height:1.7}
+    footer{padding:35px 8%;display:flex;justify-content:space-between;gap:20px;color:#758078;font-size:11px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:14px 20px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.nav{padding:0 5%;height:68px}.navlinks{display:none}.hero{min-height:640px}.hero-content{padding:90px 8%}.hero-note{right:18px;bottom:18px}.section-top{display:block}.cards{grid-template-columns:1fr}.card img{height:240px}section{padding:75px 7%}.feature{grid-template-columns:1fr}.feature-image{height:380px}.steps{grid-template-columns:1fr;gap:18px}.join-inner{display:block;padding:50px 8%}.join-inner .btn{margin-top:10px}footer{display:block;line-height:2.2}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="#">RE<span>:</span>START<span>.</span></a>
+    <div class="navlinks"><a href="#idea">The idea</a><a href="#impact">How it works</a><a href="#mission">Try a mission</a></div>
+    <a class="nav-cta" href="#mission">Make an impact ↗</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">A smarter kind of kindness</div>
+      <h1>What if nothing useful was ever wasted?</h1>
+      <p>RE:START is a community-powered platform that gives unused things, forgotten skills and everyday opportunities a second life. Less waste. More connection. Real change that starts nearby.</p>
+      <div class="hero-actions"><a class="btn btn-lime" href="#mission">Find your first mission ↗</a><a class="btn btn-glass" href="#idea">Discover the idea</a></div>
+    </div>
+    <div class="hero-note"><strong>One small restart.</strong> A better future can begin with something you already have.</div>
+  </header>
+
+  <section id="idea">
+    <div class="section-top">
+      <div><div class="eyebrow eyebrow-dark">Beyond volunteering</div><h2>Don't just help for a day. Change the way a city works.</h2></div>
+      <p>Not everyone has time to volunteer. But almost everyone has something they can share, fix, teach or pass on.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80" alt="Reusable objects and green plants"><div class="card-body"><span class="tag">01 · Reuse</span><h3>Give objects a new story</h3><p>Pass on books, clothes, toys and useful items instead of throwing them away. Someone else's “I don't need it” can become another person's “just what I needed”.</p><a class="text-link" href="#mission">Start sharing ↗</a></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="People collaborating around a table"><div class="card-body"><span class="tag">02 · Exchange</span><h3>Trade skills, not money</h3><p>Learn basic design in exchange for helping someone with English. Fix a bike and get help with homework. Everyone has something valuable.</p><a class="text-link" href="#impact">Explore skill swaps ↗</a></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=80" alt="Community members working together outdoors"><div class="card-body"><span class="tag">03 · Repair</span><h3>Repair before replacing</h3><p>Bring broken everyday items back to life with local repair meetups. Save resources, learn practical skills and meet people along the way.</p><a class="text-link" href="#mission">Try a repair mission ↗</a></div></article>
+    </div>
+  </section>
+
+  <section class="feature" id="impact">
+    <div>
+      <div class="eyebrow">The RE:START difference</div>
+      <h2>A tiny action can start a chain reaction.</h2>
+      <p>Our special feature is the <b>Second-Life Chain</b>. Every time an item is reused, repaired or shared, its new owner can add the next chapter. One object can help several people — and its story keeps growing.</p>
+      <p>Imagine a school backpack used by one student, then passed to another, then donated to a community learning space. The platform makes that positive chain visible.</p>
+      <a class="btn btn-lime" href="#mission">Start a chain ↗</a>
+    </div>
+    <div class="feature-image">
+      <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&w=1100&q=85" alt="Fresh produce and reusable everyday goods">
+      <div class="impact-card"><div><small>Our community goal</small><br><strong>100,000 second lives</strong></div><div style="font-size:30px">↗</div></div>
+    </div>
+  </section>
+
+  <section class="mission" id="mission">
+    <div class="mission-wrap">
+      <div class="eyebrow eyebrow-dark">Your first step</div>
+      <h2>Make impact in 10 minutes.</h2>
+      <p>Pick a small mission. You don't need to be a superhero — just someone willing to start.</p>
+      <div class="mission-box">
+        <div class="mission-label">YOUR RANDOM RE:START MISSION</div>
+        <div class="mission-text" id="missionText">Find one useful item at home that you no longer need and think of someone who could use it.</div>
+        <div class="mission-actions"><button class="btn btn-dark" id="newMission">Give me another idea ↻</button><button class="btn btn-outline" id="doneMission">I did it ✓</button></div>
+        <p id="missionCount" style="font-size:12px;margin:18px 0 0">Missions completed: 0</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-top"><div><div class="eyebrow eyebrow-dark">How it works</div><h2>Small steps. A bigger circle of good.</h2></div><p>RE:START turns good intentions into practical actions that fit real life.</p></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><h3>Notice</h3><p>Find something useful that is sitting unused — an object, a skill or a little free time.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>Connect</h3><p>Share it with a neighbour, a school group or a local community space.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Pass it on</h3><p>Let the next person continue the story. One helpful action can inspire another.</p></div>
+    </div>
+  </section>
+
+  <section class="join">
+    <div class="join-inner"><div><div class="eyebrow" style="color:#466d50">The future is reusable</div><h2>Let's make “use it again” the new normal.</h2><p>Start with one object, one skill or one ten-minute action. The next chapter begins with you.</p></div><a class="btn btn-dark" href="#mission">Choose my first mission ↗</a></div>
+  </section>
+
+  <footer><a class="logo" href="#">RE<span>:</span>START<span>.</span></a><span>Reuse more. Connect more. Waste less. © 2026 RE:START — Concept website</span></footer>
+  <div class="toast" id="toast">Mission completed. You started a new chain! ✨</div>
+  <script>
+    const missions = [
+      "Find one useful item at home that you no longer need and think of someone who could use it.",
+      "Choose one item that is broken but repairable. Find out how it could be fixed instead of replaced.",
+      "Offer to teach someone one small skill you know — a language phrase, a drawing trick or a phone shortcut.",
+      "Ask a friend or family member if they have a book they would like to exchange.",
+      "Make a list of three things your neighbourhood could share instead of everyone buying separately.",
+      "Find a clean jar, box or bag and reuse it for storage instead of buying a new one.",
+      "Help someone learn how to use a digital tool or app they find confusing."
+    ];
+    let completed = 0;
+    const missionText = document.getElementById('missionText');
+    document.getElementById('newMission').addEventListener('click', () => {
+      let next = missions[Math.floor(Math.random() * missions.length)];
+      if (next === missionText.textContent) next = missions[(missions.indexOf(next) + 1) % missions.length];
+      missionText.textContent = next;
+    });
+    document.getElementById('doneMission').addEventListener('click', () => {
+      completed++;
+      document.getElementById('missionCount').textContent = `Missions completed: ${completed}`;
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2300);
+    });
+  </script>
+</body>
+</html>
